@@ -20,10 +20,12 @@ const MealPlanSchema = z.object({
   dinner: MealSchema,
 });
 
+const INCLUDE_MAX_LEN = 120;
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { targetCalories, targetProtein } = body;
+    const { targetCalories, targetProtein, includeInEveryMeal } = body;
 
     if (
       typeof targetCalories !== "number" ||
@@ -39,6 +41,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    let includeFood: string | undefined;
+    if (includeInEveryMeal != null && includeInEveryMeal !== "") {
+      if (typeof includeInEveryMeal !== "string") {
+        return NextResponse.json(
+          { error: "includeInEveryMeal must be a string when provided." },
+          { status: 400 }
+        );
+      }
+      const trimmed = includeInEveryMeal.trim();
+      if (trimmed.length === 0) {
+        // treat as omitted
+      } else if (trimmed.length > INCLUDE_MAX_LEN) {
+        return NextResponse.json(
+          { error: `Food to include must be at most ${INCLUDE_MAX_LEN} characters.` },
+          { status: 400 }
+        );
+      } else {
+        includeFood = trimmed;
+      }
+    }
+
     const calorieBreakdown = {
       breakfast: Math.round(targetCalories * 0.3),
       lunch: Math.round(targetCalories * 0.35),
@@ -51,6 +74,14 @@ export async function POST(request: NextRequest) {
       dinner: Math.round(targetProtein * 0.4),
     };
 
+    const includeBlock = includeFood
+      ? `
+Mandatory ingredient (every meal):
+- The user wants "${includeFood}" included in breakfast, lunch, and dinner as a meaningful part of each dish (not a token garnish).
+- Each meal's ingredients list must explicitly include this food (or a clear form of it, e.g. "chicken breast" if they wrote "chicken").
+`
+      : "";
+
     const { object } = await generateObject({
       model: openai("gpt-4o-mini"),
       schema: MealPlanSchema,
@@ -62,7 +93,7 @@ Distribute as follows:
 - Breakfast: ~${calorieBreakdown.breakfast} kcal, ~${proteinBreakdown.breakfast} g protein
 - Lunch: ~${calorieBreakdown.lunch} kcal, ~${proteinBreakdown.lunch} g protein
 - Dinner: ~${calorieBreakdown.dinner} kcal, ~${proteinBreakdown.dinner} g protein
-
+${includeBlock}
 Requirements:
 - Each meal should be easy to prepare (ideally under 30 minutes)
 - Use whole, real ingredients — minimize processed foods
@@ -82,6 +113,7 @@ Requirements:
       totalProtein,
       targetCalories,
       targetProtein,
+      ...(includeFood != null ? { includeInEveryMeal: includeFood } : {}),
     });
   } catch (err) {
     console.error("POST /api/meal-plan error:", err);
