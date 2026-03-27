@@ -1,0 +1,28 @@
+---
+description: Before proposing UI components, review foundation + financial UI rules; stick to approved libraries/formatting.
+alwaysApply: true
+---
+
+# UI Preflight (Required)
+
+**Before proposing any UI components or UI changes**, you must review:
+
+- `.cursor/rules/frontend/accessibility-frontend.mdc` (accessibility)
+- `.cursor/rules/frontend/ui-layout-and-density.mdc` (layout/density)
+- `.cursor/rules/ui-approved-stack.mdc`
+- `.cursor/rules/ui-data-visualization.mdc`
+- `.cursor/rules/ui-financial-typography.mdc`
+
+## Approved libraries & constraints
+
+- **Charts**: use **Recharts** only (already in `package.json`). Do not introduce another charting library unless explicitly requested.
+- **Dialogs/confirmations**: use existing in-app modal patterns (e.g. `ConfirmationModal`) rather than browser dialogs.
+- **Financial formatting**:
+  - Currency must use `Intl.NumberFormat` (CAD uses `en-CA`) and **right-align** numbers.
+  - Use `tabular-nums` for changing numeric UI.
+  - Never render `0` as blank for numeric fields.
+
+## Output discipline
+
+- Prefer small composable components over new one-off patterns.
+- If a new dependency would help, **recommend it first** and wait for user approval before adding it.

@@ -1,0 +1,27 @@
+---
+description: When starting or working on a task, read and update docs/active-task.md; wipe it when the task is done
+alwaysApply: true
+---
+
+# Active Task Tracking
+
+`docs/active-task.md` is the project's temporary planning surface (see also living-state-workflow).
+
+## When starting or working on a task
+
+1. **Read** `docs/active-task.md` to see any existing task or checklist.
+2. **Update** it with the current task: short description of what you're doing and, for non-trivial work, a step-by-step checklist. Overwrite or extend as appropriate so the file always reflects the work in progress.
+
+## When the task is done
+
+After the work is verified (tests, lints, or manual check as appropriate):
+
+- **Wipe** `docs/active-task.md` back to the default state:
+
+```markdown
+# Active Task
+
+No task in progress. This file is the only temporary planning surface. It is wiped clean after each task is verified.
+```
+
+Do not leave completed task text or checklists in the file. Reset it so the next session sees "No task in progress."

@@ -1,0 +1,46 @@
+---
+description: Project context — quick orientation and pointers to authoritative sources
+alwaysApply: true
+---
+
+# Project Context
+
+**Finpath** — Canadian household wealth planner that captures baseline reality, evaluates strategies, supports an adopted plan, and tracks actual progress.
+
+## Authoritative Sources
+
+- **Architecture**: `docs/architecture.md` — tech stack, data model, persistence, API surface, projection engine
+- **User flows**: `docs/user-flows.md` — routes, UI states, user journeys, component responsibilities
+- **Domain math oracle**: `src/lib/__tests__/FINANCE_RULES.md`
+
+## Stack Summary
+
+- Next.js 15 App Router, React 18, TypeScript, Tailwind, Recharts
+- Neon Postgres (`@neondatabase/serverless`) + Vercel
+- Tests: Vitest
+- Package manager: npm
+
+## Key Entry Points
+
+- App shell: `app/layout.tsx`
+- Dashboard: `app/page.tsx`, `src/components/dashboard/DashboardPage.tsx`
+- Accounts: `app/accounts/page.tsx`, `src/components/accounts/AccountsPage.tsx`
+- Plan: `app/plan/page.tsx`, `src/components/planner/PlannerWorkspace.tsx`
+- Track: `app/track/page.tsx`, `src/components/track/TrackLanding.tsx`
+- Settings: `app/settings/page.tsx`, `src/components/settings/SettingsPage.tsx`
+- Domain types: `src/types/domain.ts`
+- Projection engine: `src/lib/projection/wealthProjection.ts`
+- Model API: `app/api/model/route.ts`
+- Model client: `src/lib/modelClient.ts`
+
+## Working Conventions
+
+- Treat `FINANCE_RULES.md` as test oracle for domain math.
+- Keep projection logic pure and deterministic.
+- Anonymous users: local draft persistence only (`localStorage`).
+- Authenticated users: session-scoped Neon persistence.
+- Database tables use `finpath_` prefix.
+- Preserve the top-level product shell: Dashboard, Accounts, Plan, Track, Settings.
+- Treat Plan and Track as different workflows; do not collapse them.
+- Consult `docs/user-flows.md` before changing route structure or navigation.
+- **Git / deploy:** default integration branch is **`develop`**. Work **locally** first; **push** when the user wants Preview/Vercel or remote sync — not after every task (saves Vercel build credits). Promote to **`main`** only when the user explicitly requests it after testing. See `.cursor/rules/git-workflow.mdc`.

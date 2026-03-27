@@ -1,0 +1,59 @@
+---
+description: Living-state documentation workflow — blueprint reconciliation, whiteboard discipline, no orphaned artifacts
+alwaysApply: true
+---
+
+# Living-State Workflow
+
+## Blueprints
+
+The project maintains exactly two living blueprint files:
+
+- `docs/architecture.md` — tech stack, data model, persistence layer, API surface, projection engine
+- `docs/user-flows.md` — routes, UI states, user journeys, component responsibilities
+
+These are the single source of truth for the current state of the application. They are **updated in place**, never appended to. Outdated sections are rewritten, not preserved as history.
+
+## The Whiteboard
+
+`docs/active-task.md` is the only temporary planning surface.
+
+Before writing code for a non-trivial task:
+
+1. Reconcile the request against the two blueprints.
+2. Write a short execution checklist in `docs/active-task.md`.
+3. Execute the code changes.
+4. Verify the work (tests, lints, manual check as appropriate).
+5. **Wipe** `docs/active-task.md` clean after verification.
+
+For small, single-step edits the whiteboard step may be skipped.
+
+## Plan mode
+
+- In Plan mode, when the user asks for a plan or when you would create an execution plan, write the plan **only** to `docs/active-task.md`. Include overview, step-by-step checklist, and key decisions.
+- Do **not** use the CreatePlan tool. Do **not** create or update plan files in `.cursor/plans`, the workspace root, or any other location. The single plan file for this project is `docs/active-task.md`.
+- When the user switches to Agent mode to implement, the agent will use `docs/active-task.md` as the checklist and wipe it after verification (per the Whiteboard rules above).
+
+## Hard Rules
+
+- **No orphaned plan files.** Do not create task plans, design docs, or step-by-step documents outside `docs/active-task.md`. Any temporary planning content lives only in that file and is deleted when the task is done.
+- **No ad-hoc documentation artifacts.** Do not create markdown files, text files, or other documents to track work progress, decisions, or meeting notes unless the user explicitly requests one.
+- **Blueprint splits require explicit user approval.** The default is exactly two blueprint files. If a blueprint becomes too large or mixes clearly separable concerns, propose a split to the user with a rationale. Do not create additional blueprint files without the user's explicit go-ahead. Prefer improving section structure or reducing duplication first.
+- **Blueprints reflect code reality.** When updating a blueprint, validate statements against the actual codebase. Where a blueprint and the code disagree, prefer actual code reality unless the discrepancy is an intentional planned change.
+
+## Blueprint Update Discipline
+
+After completing work that changes the architecture or user flows:
+
+1. Update the relevant blueprint(s) to reflect the new state.
+2. Remove any content that is no longer true.
+3. Do not leave TODO markers or "planned" annotations in blueprints unless the user explicitly asks for them.
+
+## Rule Precedence
+
+1. Safety rules (`auth-and-db-safety.mdc`, `safety-policy.mdc`)
+2. `docs/architecture.md`
+3. `docs/user-flows.md`
+4. Project-local rules in `.cursor/rules/`
+5. External master playbook (`C:\dev\cursor-playbook`) — optional background guidance only
+6. Older legacy/reference docs

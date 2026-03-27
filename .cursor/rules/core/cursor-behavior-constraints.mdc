@@ -1,0 +1,25 @@
+---
+description: Behavior constraints for frontend UX/UI/IA/a11y tasks.
+globs: ["**/*.tsx"]
+alwaysApply: false
+---
+
+# Cursor Behavior Constraints for Design Work
+
+## What Cursor Must Not Do
+
+- **Do not install or assume UI libraries** (e.g., MUI, Bootstrap, Chakra) unless the user explicitly requests one. Tailwind is already in the stack.
+- **Do not invent design systems or token names** out of thin air. Check `docs/user-flows.md` and existing component code for established patterns before proposing new ones.
+- **Do not auto-generate gradients, generic shadows, or random color palettes.** Use existing Tailwind tokens and established project patterns.
+- **Do not bypass accessibility** to move faster. Avoid patterns that hide focus, rely solely on color, or ignore ARIA for complex components.
+
+## Source of Truth for Design Decisions
+
+- `docs/user-flows.md` is the authoritative reference for UI states, flows, and component responsibilities.
+- `docs/architecture.md` covers which technologies and patterns are in use.
+- When these blueprints do not cover a specific visual decision, check existing component code for established patterns before proposing something new.
+
+## Scope and Focus of Rules
+
+- Keep always-on rules small and universal; move specialized guidance into auto-attached or file-scoped rules.
+- When a rule depends on specific code patterns, use real file paths instead of vague phrases like "follow the existing pattern."
