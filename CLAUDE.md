@@ -23,9 +23,3 @@ npm run lint
 ```
 
 There is no test script. If this app grows past a scratch pad, add Vitest before adding features — see the `testing-standards` skill.
-
-## `.cursor/rules/` is stale
-
-This repo carries 34 rule files copied wholesale from finpath, including `domain/finance-rules.mdc`, `domain/projection-engine.mdc`, and `domain/persistence-sync.mdc`. **This app has no finance code, no projection engine, and no database.** Those rules describe a different application.
-
-They are inert in Claude Code, which does not read `.cursor/`, but Cursor loads them and will apply them here. Deleting the directory is the honest fix — the shared content now lives in the plugin, and nothing left in it is true of this repo.
