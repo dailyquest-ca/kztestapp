@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "daily-quest": {
+      "source": {
+        "source": "github",
+        "repo": "dailyquest-ca/claude-standards"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "dq-core@daily-quest": true,
+    "dq-stack@daily-quest": true
+  }
+}
